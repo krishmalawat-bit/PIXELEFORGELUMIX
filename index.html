@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge — Private Browser Photo Editor &amp; Color Grading Studio</title>
+  <meta name="description" content="100% private browser-based photo editor with pro 17-slider adjustments, max-level color grading wheels & curves, 110+ filters, AI tools, collage maker, and target-KB compressor." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+
+  <!-- Pinned CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js" defer></script>
+</head>
+<body>
+  <!-- Top Gold Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Mesh Glow Blobs -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+
+  <!-- Custom Landing Cursor (desktop landing only) -->
+  <div id="pf-cursor-dot" aria-hidden="true"></div>
+  <div id="pf-cursor-ring" aria-hidden="true">
+    <span id="pf-cursor-label"></span>
+  </div>
+
+  <!-- Dynamic Brush Cursor (workspace retouch/heal tools) -->
+  <div id="pf-brush-cursor" aria-hidden="true"></div>
+
+  <!-- GSAP Page Transition Wipe -->
+  <div id="pf-transition-wipe" aria-hidden="true">
+    <div class="wipe-brand">
+      <iconify-icon icon="solar:aperture-bold-duotone"></iconify-icon>
+      <span data-brand-name>PixelForge</span>
+    </div>
+  </div>
+
+  <!-- Top Utility Header (Breadcrumb + Privacy badge + Dedicated Options + Theme toggle) -->
+  <header id="pf-topbar" class="pf-topbar">
+    <div class="topbar-left">
+      <a href="#/home" class="brand-mark magnetic-btn" data-cursor-label="Home">
+        <span class="brand-icon-wrap">
+          <iconify-icon icon="solar:aperture-bold-duotone"></iconify-icon>
+        </span>
+        <span class="brand-text" data-brand-name>PixelForge</span>
+      </a>
+      <nav id="pf-breadcrumb" class="pf-breadcrumb" aria-label="Breadcrumb"></nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="privacy-chip" title="All image processing runs locally inside your browser">
+        <iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon>
+        <span>100% Local &amp; Private</span>
+      </div>
+      <button id="options-toggle" class="pf-btn pf-btn-sm magnetic-btn" type="button" aria-label="Open Studio Options" data-cursor-label="Options">
+        <iconify-icon icon="solar:settings-bold-duotone" style="color:var(--gold);font-size:1.05rem;"></iconify-icon>
+        <span>Options</span>
+      </button>
+      <button id="theme-toggle" class="icon-pill-btn magnetic-btn" type="button" aria-label="Toggle light or dark theme" data-cursor-label="Theme">
+        <iconify-icon icon="solar:sun-2-bold-duotone" class="icon-sun"></iconify-icon>
+        <iconify-icon icon="solar:moon-stars-bold-duotone" class="icon-moon"></iconify-icon>
+      </button>
+    </div>
+  </header>
+
+  <!-- Workspace Side Tool-Switcher (hidden on #/home) -->
+  <aside id="pf-side-switcher" class="pf-side-switcher" aria-label="Tool Switcher"></aside>
+
+  <!-- Main Routed View Container -->
+  <main id="app-root" tabindex="-1"></main>
+
+  <!-- Floating Bottom Pill Navbar -->
+  <nav id="pf-bottom-nav" class="pf-bottom-nav" aria-label="Primary Navigation"></nav>
+
+  <!-- Global Toast Container -->
+  <div id="pf-toast-container" aria-live="polite"></div>
+
+  <!-- Global Modal Root (Export / Studio Options / Consent) -->
+  <div id="pf-modal-root" class="pf-modal-backdrop" hidden></div>
+
+  <!-- App Bootstrap -->
+  <script type="module" src="./js/router.js"></script>
+</body>
+</html>
